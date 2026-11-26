@@ -1,0 +1,34 @@
+/*
+ * BRD4186C on a BRD4002B Wireless Pro Kit mainboard. The BRD4002B carries a
+ * Sensirion SHT40 instead of the Si7021 that the board files describe.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	aliases {
+		/delete-property/ dht0;
+		rht0 = &sht40;
+	};
+};
+
+/* SENSOR_ENABLE (PD03) powers the sensor and connects it to I2C0. The SHT4x
+ * binding has no supply property, so keep it on from boot.
+ */
+&sensor_enable {
+	regulator-boot-on;
+	regulator-always-on;
+	startup-delay-us = <1000>;
+};
+
+&si7021 {
+	status = "disabled";
+};
+
+&i2c0 {
+	sht40: sht40@44 {
+		compatible = "sensirion,sht4x";
+		reg = <0x44>;
+		repeatability = <2>;
+	};
+};

@@ -1,23 +1,25 @@
-.. zephyr:code-sample:: ble_peripheral
-   :name: Peripheral
-   :relevant-api: bt_gatt bluetooth
+zesht40ble
+##########
 
-   Implement basic Bluetooth LE Peripheral role functionality (advertising and exposing GATT services).
+A Zephyr Bluetooth LE peripheral on an EFR32MG24 (BRD4186C radio board on a
+BRD4002B Wireless Pro Kit mainboard). It reads the mainboard's Sensirion SHT40
+over I2C every 5 seconds and exposes the values through the standard
+Environmental Sensing Service (0x181A):
 
-Overview
-********
+- Temperature (0x2A6E): sint16, 0.01 degC, read and notify
+- Humidity (0x2A6F): uint16, 0.01 %, read and notify
 
-Application demonstrating the Bluetooth LE Peripheral role. It has several well-known and
-vendor-specific GATT services that it exposes.
+The board overlay disables the Si7021 node from the Zephyr board files (that
+sensor is on the older BRD4002A), adds the SHT40 at 0x44 on I2C0 and keeps
+SENSOR_ENABLE (PD03) on from boot.
 
+Building and flashing
+*********************
 
-Requirements
-************
+From the Zephyr workspace, with the virtual environment active::
 
-* BlueZ running on the host, or
-* A board with Bluetooth LE support
+   west blobs fetch hal_silabs
+   west build -p always -b xg24_rb4186c -d applications\zesht40ble\build applications\zesht40ble
+   west flash -d applications\zesht40ble\build
 
-Building and Running
-********************
-
-See :zephyr:code-sample-category:`bluetooth` samples for details.
+The log is on the mainboard's virtual COM port at 115200 baud.

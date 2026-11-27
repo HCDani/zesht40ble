@@ -50,8 +50,9 @@ Phone (nRF Connect)
 Linux PC (BlueZ ``bluetoothctl``)
    ``scan on``, ``connect 44:9F:DA:24:77:2A``, then in ``menu gatt``:
    ``select-attribute 00002a6e-0000-1000-8000-00805f9b34fb``, ``read`` and
-   ``notify on``. Values arrive as two little-endian bytes in hundredths, for
-   example ``89 0b`` = 0x0B89 = 29.53 C. ``connect`` only works once the scan
+   ``notify on``, and the same for Humidity (``00002a6f-...``). Both read and
+   notified. Values arrive as two little-endian bytes in hundredths, for
+   example ``6d 0a`` = 0x0A6D = 26.69 C. ``connect`` only works once the scan
    has listed the device.
 
 Known limitations
